@@ -242,4 +242,20 @@ runs:
         
         podman --version
         echo "Initializing Podman machine..."
-        podman machine init --now
+        podman machine init
+        if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }
+
+        # On WSL, `podman machine start` can report "already running" right
+        # after init (podman 6.2.x, likely a podman-side race; see #49).
+        # Only fail when the machine is not actually running.
+        echo "Starting Podman machine..."
+        podman machine start
+        if ($LASTEXITCODE -ne 0) {
+          $state = podman machine inspect --format '{{.State}}'
+          if ($state -ne "running") {
+            echo "::error::Podman machine failed to start (state: $state)"
+            exit 1
+          }
+          echo "Podman machine is already running"
+        }
+        podman info --format '{{.Host.OS}} {{.Host.Arch}} {{.Version.Version}}'

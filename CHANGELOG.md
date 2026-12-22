@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Fixed
+
+- Windows machine setup no longer fails when `podman machine start` reports "already running" right after init; the step now fails only if the machine is not running ([#50])
+
 ## [1.1.3] - 2026-11-24
 
 ### Changed
@@ -117,3 +121,4 @@ First stable release.
 [#40]: https://github.com/redhat-actions/podman-install/pull/40
 [#43]: https://github.com/redhat-actions/podman-install/issues/43
 [#46]: https://github.com/redhat-actions/podman-install/pull/46
+[#50]: https://github.com/redhat-actions/podman-install/pull/50
